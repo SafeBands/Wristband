@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Woolworths Safety Wristband</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #00a94f;
+      --green-dark: #007a38;
+      --green-light: #e6f7ed;
+      --green-mid: #b3eacc;
+      --white: #ffffff;
+      --gray-mid: #e0e0e0;
+      --gray-text: #555;
+      --dark: #1a1a1a;
+      --red: #e53935;
+      --red-dark: #c62828;
+      --blue: #1976d2;
+      --blue-dark: #1256a0;
+      --blue-light: #e3f2fd;
+      --blue-mid: #90caf9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; min-height: 100vh; overflow-x: hidden;
+      background: var(--green); font-family: 'Nunito', sans-serif;
+    }
+
+    /* HEADER */
+    .header { background: var(--green); padding: 16px 16px 12px; text-align: center; }
+    .woolworths-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 4px; }
+    .logo-mark { width: 42px; height: 42px; flex-shrink: 0; }
+    .logo-text { font-size: 22px; font-weight: 900; color: var(--white); letter-spacing: -0.5px; text-transform: uppercase; }
+    .header-tagline { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.8); letter-spacing: 2px; text-transform: uppercase; }
+
+    /* HERO */
+    .hero-band {
+      background: var(--white); margin: 0 12px; border-radius: 18px 18px 0 0;
+      padding: 12px 14px 10px; display: flex; align-items: center; gap: 12px;
+      border-bottom: 3px solid var(--green-mid);
+    }
+    .hero-icon { font-size: 34px; line-height: 1; flex-shrink: 0; }
+    .hero-text h2 { font-size: 16px; font-weight: 900; color: var(--green-dark); line-height: 1.2; }
+    .hero-text p { font-size: 11.5px; color: var(--gray-text); margin-top: 2px; line-height: 1.4; font-weight: 600; }
+
+    /* CARD */
+    .card { background: var(--white); margin: 0 12px 16px; border-radius: 0 0 18px 18px; padding: 14px 14px 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+
+    /* LABELS */
+    .section-label { font-size: 11.5px; font-weight: 800; color: var(--green-dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .section-label::before { content: ''; display: inline-block; width: 4px; height: 13px; background: var(--green); border-radius: 2px; flex-shrink: 0; }
+
+    /* PHOTO */
+    .photo-box {
+      position: relative; width: 100%; aspect-ratio: 4/3; border-radius: 13px;
+      overflow: hidden; background: var(--green-light); border: 2.5px dashed var(--green-mid); cursor: pointer;
+    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 7px; background: var(--green-light); transition: opacity 0.3s; z-index: 2;
+    }
+    .photo-overlay.hidden { opacity: 0; pointer-events: none; }
+    .camera-icon {
+      width: 56px; height: 56px; background: var(--green); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+      box-shadow: 0 4px 14px rgba(0,169,79,0.35);
+    }
+    .photo-overlay span { font-size: 14px; font-weight: 800; color: var(--green-dark); }
+    .photo-overlay small { font-size: 11px; color: var(--gray-text); font-weight: 600; }
+    .photo-file-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; z-index: 5; }
+    .photo-box.has-photo { border-style: solid; border-color: var(--green); }
+    .photo-section { margin-bottom: 14px; }
+
+    /* FORM FIELDS */
+    .field-group { margin-bottom: 12px; }
+    .field-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .field-row .field-group { flex: 1; margin-bottom: 0; }
+    .field-group label { display: block; font-size: 11.5px; font-weight: 800; color: var(--green-dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+    .field-group input[type="text"],
+    .field-group input[type="tel"] {
+      width: 100%; border: 2px solid var(--gray-mid); border-radius: 11px; padding: 11px 13px;
+      font-size: 15px; font-family: 'Nunito', sans-serif; font-weight: 600; color: var(--dark);
+      background: var(--white); outline: none; transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none;
+    }
+    .field-group input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0,169,79,0.12); }
+
+    /* MEDICAL */
+    .medical-label { font-size: 11.5px; font-weight: 800; color: #b45309; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+    .medical-label::before { content: ''; display: inline-block; width: 4px; height: 13px; background: #ffb300; border-radius: 2px; flex-shrink: 0; }
+    .medical-box {
+      width: 100%; border: 2.5px solid #ffb300; border-radius: 11px; padding: 12px 13px;
+      font-size: 15px; font-family: 'Nunito', sans-serif; font-weight: 600; color: var(--dark);
+      background: #fffde7; outline: none; resize: none; min-height: 130px; line-height: 1.6;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .medical-box:focus { border-color: #f59f00; box-shadow: 0 0 0 3px rgba(255,179,0,0.18); }
+    .medical-hint { font-size: 11px; color: #92400e; font-weight: 600; margin-top: 5px; padding-left: 4px; }
+
+    /* CALL ROW */
+    .call-label { font-size: 11.5px; font-weight: 800; color: var(--green-dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .call-row { display: flex; gap: 8px; align-items: stretch; }
+    .call-row input {
+      flex: 1; min-width: 0; border: 2px solid var(--green-mid); background: var(--green-light);
+      color: var(--green-dark); font-weight: 700; border-radius: 11px; padding: 11px 13px;
+      font-size: 15px; font-family: 'Nunito', sans-serif; outline: none;
+    }
+    .call-btn {
+      background: var(--red); color: white; border: none; border-radius: 11px;
+      width: 130px; min-width: 130px;
+      font-size: 14px; font-weight: 800; font-family: 'Nunito', sans-serif; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0;
+      transition: background 0.2s, transform 0.1s; white-space: nowrap;
+    }
+    .call-btn:active { transform: scale(0.96); background: var(--red-dark); }
+
+    /* DIVIDER */
+    .divider { height: 1.5px; background: var(--green-mid); margin: 14px 0; border-radius: 2px; }
+
+    /* SUBMIT */
+    .submit-btn {
+      width: 100%; background: var(--green); color: white; border: none; border-radius: 13px;
+      padding: 15px; font-size: 16px; font-weight: 900; font-family: 'Nunito', sans-serif;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background 0.2s, transform 0.1s; box-shadow: 0 4px 16px rgba(0,169,79,0.4);
+      letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .submit-btn:active { transform: scale(0.98); background: var(--green-dark); }
+
+    /* SAFETY NOTE */
+    .safety-note { background: var(--green-light); border: 1.5px solid var(--green-mid); border-radius: 11px; padding: 9px 11px; margin-bottom: 14px; display: flex; gap: 9px; align-items: flex-start; }
+    .safety-note .note-icon { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+    .safety-note p { font-size: 12px; color: var(--green-dark); font-weight: 600; line-height: 1.5; }
+
+    /* FOOTER */
+    .footer { text-align: center; padding: 12px 16px 20px; font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 600; width: 100%; }
+
+    /* ══════════════════════════
+       LOCKED READ-ONLY SCREEN
+    ══════════════════════════ */
+    .locked-screen { display: none; min-height: 100vh; background: var(--green); flex-direction: column; align-items: center; padding-bottom: 30px; }
+    .locked-screen.show { display: flex; }
+    .locked-header { background: var(--green); padding: 16px 16px 12px; text-align: center; width: 100%; }
+    .locked-card { background: var(--white); margin: 0 12px; border-radius: 18px; padding: 16px 14px 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.18); width: calc(100% - 24px); }
+    .locked-badge { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: white; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; padding: 10px 14px; border-radius: 11px; margin-bottom: 14px; }
+    .locked-photo { width: 100%; aspect-ratio: 4/3; border-radius: 13px; overflow: hidden; border: 3px solid var(--green); margin-bottom: 14px; background: var(--green-light); display: flex; align-items: center; justify-content: center; }
+    .locked-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .locked-photo-empty { font-size: 13px; color: var(--gray-text); font-weight: 600; }
+    .ref-strip { background: var(--green); border-radius: 11px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .ref-strip .ref-lbl { font-size: 10px; font-weight: 800; color: rgba(255,255,255,0.75); text-transform: uppercase; letter-spacing: 1.5px; }
+    .ref-strip .ref-val { font-size: 22px; font-weight: 900; color: white; letter-spacing: 3px; }
+    .info-row { display: flex; gap: 10px; margin-bottom: 10px; }
+    .info-box { flex: 1; background: var(--green-light); border: 1.5px solid var(--green-mid); border-radius: 11px; padding: 10px 12px; }
+    .info-box.full { flex: none; width: 100%; }
+    .info-box .info-lbl { font-size: 10px; font-weight: 800; color: var(--green-dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+    .info-box .info-val { font-size: 16px; font-weight: 800; color: var(--dark); word-break: break-word; }
+    .medical-display { background: #fffde7; border: 2.5px solid #ffb300; border-radius: 11px; padding: 12px 13px; margin-bottom: 12px; }
+    .medical-display .med-lbl { font-size: 10px; font-weight: 800; color: #b45309; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .medical-display .med-val { font-size: 15px; font-weight: 600; color: var(--dark); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .locked-call-label { font-size: 11.5px; font-weight: 800; color: var(--green-dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .locked-call-input { flex: 1; min-width: 0; border: 2px solid var(--green-mid); background: var(--green-light); color: var(--green-dark); font-weight: 700; border-radius: 11px; padding: 11px 13px; font-size: 15px; font-family: 'Nunito', sans-serif; outline: none; }
+
+    /* ══════════════════════════
+       LOCATION SECTION
+    ══════════════════════════ */
+    .location-section { margin-top: 14px; }
+
+    .location-divider { height: 1.5px; background: var(--blue-mid); margin: 14px 0; border-radius: 2px; }
+
+    .location-label {
+      font-size: 11.5px; font-weight: 800; color: var(--blue-dark);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .location-label::before {
+      content: ''; display: inline-block; width: 4px; height: 13px;
+      background: var(--blue); border-radius: 2px; flex-shrink: 0;
+    }
+
+    /* COLLECTION POINT BUTTON */
+    .map-btn-collection {
+      width: 100%; background: var(--blue); color: white; border: none;
+      border-radius: 13px; padding: 14px 16px; font-size: 15px; font-weight: 900;
+      font-family: 'Nunito', sans-serif; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 4px 16px rgba(25,118,210,0.35);
+      transition: background 0.2s, transform 0.1s;
+      margin-bottom: 10px; text-decoration: none;
+    }
+    .map-btn-collection:active { transform: scale(0.98); background: var(--blue-dark); }
+
+    .map-btn-collection .btn-text { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+    .map-btn-collection .btn-main { font-size: 15px; font-weight: 900; line-height: 1.2; }
+    .map-btn-collection .btn-sub { font-size: 11px; font-weight: 600; opacity: 0.85; }
+
+    /* SHARE MY LOCATION BUTTON */
+    .map-btn-share {
+      width: 100%; background: var(--white); color: var(--blue-dark); border: 2px solid var(--blue-mid);
+      border-radius: 13px; padding: 13px 16px; font-size: 15px; font-weight: 900;
+      font-family: 'Nunito', sans-serif; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background 0.2s, transform 0.1s, border-color 0.2s;
+    }
+    .map-btn-share:active { transform: scale(0.98); background: var(--blue-light); }
+    .map-btn-share .btn-text { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+    .map-btn-share .btn-main { font-size: 15px; font-weight: 900; line-height: 1.2; color: var(--blue-dark); }
+    .map-btn-share .btn-sub { font-size: 11px; font-weight: 600; opacity: 0.7; color: var(--blue-dark); }
+
+    /* LOCATION STATUS */
+    .location-status {
+      display: none; background: var(--blue-light); border: 1.5px solid var(--blue-mid);
+      border-radius: 11px; padding: 10px 13px; margin-top: 10px;
+      font-size: 13px; font-weight: 700; color: var(--blue-dark);
+      display: none; align-items: center; gap: 8px;
+    }
+    .location-status.show { display: flex; }
+    .location-status a { color: var(--blue); font-weight: 800; word-break: break-all; }
+
+    /* PIN ICON SVG */
+    .pin-icon { font-size: 24px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       REGISTRATION FORM
+  ══════════════════════════════ -->
+  <div id="formView">
+
+    <div class="header">
+      <div class="woolworths-logo">
+        <svg class="logo-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="white"/>
+          <path d="M8 14 L13.5 30 L18 20 L22 28 L26 20 L30.5 30 L36 14" stroke="#00a94f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="logo-text">Woolworths</span>
+      </div>
+      <div class="header-tagline">Safety Wristband Program</div>
+    </div>
+
+    <div class="hero-band">
+      <div class="hero-icon">🏷️</div>
+      <div class="hero-text">
+        <h2>Register Your Safety Wristband</h2>
+        <p>Free wristbands so you can be reunited with your carer if you get separated at the Show.</p>
+      </div>
+    </div>
+
+    <div class="card">
+
+      <div class="safety-note">
+        <div class="note-icon">📸</div>
+        <p>Take a photo <strong>in today's outfit</strong> — this helps staff identify you quickly if you become separated from your group.</p>
+      </div>
+
+      <!-- PHOTO -->
+      <div class="photo-section">
+        <div class="section-label">Photo Today</div>
+        <div class="photo-box" id="photoBox">
+          <input type="file" class="photo-file-input" accept="image/*" capture="environment" onchange="previewImage(event)" id="fileInput" />
+          <img id="photoPreview" src="" alt="Photo preview" style="display:none;" />
+          <div class="photo-overlay" id="photoOverlay">
+            <div class="camera-icon">📷</div>
+            <span>Tap to take photo</span>
+            <small>Or choose from gallery</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- NAME -->
+      <div class="field-row">
+        <div class="field-group">
+          <label>First Name</label>
+          <input type="text" id="firstName" placeholder="First name" autocomplete="given-name" />
+        </div>
+        <div class="field-group">
+          <label>Last Name</label>
+          <input type="text" id="lastName" placeholder="Last name" autocomplete="family-name" />
+        </div>
+      </div>
+
+      <!-- MEDICAL -->
+      <div class="field-group" style="margin-bottom:14px;">
+        <div class="medical-label">⚕️ What You Need to Know About Me</div>
+        <textarea
+          class="medical-box"
+          id="medicalInfo"
+          placeholder="e.g. allergies, medical conditions, medications, communication needs, mobility requirements, anything important for helpers to know…"
+          rows="5"
+        ></textarea>
+        <div class="medical-hint">⚠️ Include anything that could affect your care or safety if found without your carer.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- CARER DETAILS -->
+      <div class="field-group">
+        <label>Carer / Parent Name</label>
+        <input type="text" id="carerName" placeholder="Full name" autocomplete="name" />
+      </div>
+
+      <div class="field-group">
+        <div class="call-label">Carer / Parent Mobile — Call if Found</div>
+        <div class="call-row">
+          <input type="tel" id="carerPhone" placeholder="04xx xxx xxx" inputmode="numeric" autocomplete="tel" style="-webkit-appearance:none;" />
+          <button class="call-btn" type="button" onclick="callField('carerPhone')">📞 Call</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- SHOW SECURITY -->
+      <div class="field-group">
+        <div class="call-label">Royal Easter Show Security</div>
+        <div class="call-row">
+          <input type="tel" id="emergencyPhone" value="0297041236" readonly />
+          <button class="call-btn" type="button" onclick="callField('emergencyPhone')">📞 Call</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="submit-btn" id="submitBtn" type="button" onclick="submitForm()">
+        ✅ Save &amp; Lock Wristband
+      </button>
+
+    </div>
+
+    <div class="footer">Woolworths Group · Safety Wristband Program · Royal Easter Show</div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       LOCKED READ-ONLY VIEW
+  ══════════════════════════════ -->
+  <div class="locked-screen" id="lockedView">
+
+    <div class="locked-header">
+      <div class="woolworths-logo">
+        <svg class="logo-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="white"/>
+          <path d="M8 14 L13.5 30 L18 20 L22 28 L26 20 L30.5 30 L36 14" stroke="#00a94f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="logo-text">Woolworths</span>
+      </div>
+    </div>
+
+    <div class="locked-card">
+
+      <div class="locked-badge">🔒 Registered &amp; Locked</div>
+
+      <div class="ref-strip">
+        <div>
+          <div class="ref-lbl">Wristband Reference</div>
+          <div class="ref-val" id="lockedRef">—</div>
+        </div>
+        <div style="font-size:28px;">🏷️</div>
+      </div>
+
+      <!-- PHOTO -->
+      <div class="locked-photo" id="lockedPhotoBox">
+        <div class="locked-photo-empty" id="lockedPhotoEmpty">No photo taken</div>
+        <img id="lockedPhotoImg" src="" alt="Registered photo" style="display:none;width:100%;height:100%;object-fit:cover;" />
+      </div>
+
+      <!-- NAME -->
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-lbl">First Name</div>
+          <div class="info-val" id="lockedFirst">—</div>
+        </div>
+        <div class="info-box">
+          <div class="info-lbl">Last Name</div>
+          <div class="info-val" id="lockedLast">—</div>
+        </div>
+      </div>
+
+      <!-- MEDICAL -->
+      <div class="medical-display">
+        <div class="med-lbl">⚕️ What You Need to Know About Me</div>
+        <div class="med-val" id="lockedMedical">—</div>
+      </div>
+
+      <!-- CARER -->
+      <div class="info-row" style="margin-bottom:12px;">
+        <div class="info-box full">
+          <div class="info-lbl">Carer / Parent</div>
+          <div class="info-val" id="lockedCarer">—</div>
+        </div>
+      </div>
+
+      <!-- CALL: CARER -->
+      <div style="margin-bottom:10px;">
+        <div class="locked-call-label">📞 Call Carer / Parent if Found</div>
+        <div class="call-row">
+          <input class="locked-call-input" type="tel" id="lockedCarerPhone" value="" readonly />
+          <button class="call-btn" type="button" onclick="callField('lockedCarerPhone')">📞 Call Carer</button>
+        </div>
+      </div>
+
+      <!-- CALL: SECURITY -->
+      <div style="margin-bottom:4px;">
+        <div class="locked-call-label">🚨 Royal Easter Show Security</div>
+        <div class="call-row">
+          <input class="locked-call-input" type="tel" id="lockedEmergency" value="0297041236" readonly />
+          <button class="call-btn" type="button" onclick="callField('lockedEmergency')">📞 Call Security</button>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════
+           LOCATION BUTTONS
+      ══════════════════════════ -->
+      <div class="location-section">
+        <div class="location-divider"></div>
+        <div class="location-label">📍 Location &amp; Collection Point</div>
+
+        <!-- BUTTON 1: Go to collection point -->
+        <button class="map-btn-collection" type="button" onclick="goToCollectionPoint()">
+          <span class="pin-icon">📍</span>
+          <span class="btn-text">
+            <span class="btn-main">Get Directions to Collection Point</span>
+            <span class="btn-sub">Royal Easter Show — Woolworths Lost Person Hub</span>
+          </span>
+        </button>
+
+        <!-- BUTTON 2: Share my current location -->
+        <button class="map-btn-share" type="button" onclick="shareMyLocation()">
+          <span class="pin-icon">🗺️</span>
+          <span class="btn-text">
+            <span class="btn-main">Share My Current Location</span>
+            <span class="btn-sub">Share map link &amp; SMS direct to carer's number</span>
+          </span>
+        </button>
+
+        <!-- Location status feedback -->
+        <div class="location-status" id="locationStatus">
+          <span id="locationStatusIcon">📍</span>
+          <span id="locationStatusText">Locating…</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer">Woolworths Group · Safety Wristband Program · Royal Easter Show</div>
+  </div>
+
+
+  <script>
+
+    // ── COLLECTION POINT COORDS (Royal Easter Show, Sydney Showground) ──
+    // Update these to pin exactly where your Lost Person Hub is located
+    const COLLECTION_LAT  = -33.8469;
+    const COLLECTION_LNG  = 151.0688;
+    const COLLECTION_NAME = "Woolworths Lost Person Hub – Royal Easter Show";
+
+    // ── IMAGE PREVIEW ──
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('photoPreview');
+      img.src = URL.createObjectURL(file);
+      img.style.display = 'block';
+      document.getElementById('photoOverlay').classList.add('hidden');
+      document.getElementById('photoBox').classList.add('has-photo');
+    }
+
+    // ── CALL HELPER ──
+    function callField(id) {
+      const val = document.getElementById(id).value.replace(/\s/g, '');
+      if (val) window.location.href = 'tel:' + val;
+      else alert('No phone number entered yet.');
+    }
+
+    // ── REF GENERATOR ──
+    function generateRef() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let ref = 'W';
+      for (let i = 0; i < 5; i++) ref += chars[Math.floor(Math.random() * chars.length)];
+      return ref;
+    }
+
+    // ── SUBMIT & LOCK ──
+    function submitForm() {
+      const firstName  = document.getElementById('firstName').value.trim();
+      const carerPhone = document.getElementById('carerPhone').value.trim();
+      const hasPhoto   = document.getElementById('photoBox').classList.contains('has-photo');
+
+      if (!firstName)   { alert('Please enter a first name.'); return; }
+      if (!carerPhone)  { alert('Please enter a carer or parent mobile number.'); return; }
+      if (!hasPhoto)    { alert('Please take or upload a photo first.'); return; }
+
+      const lastName  = document.getElementById('lastName').value.trim();
+      const carerName = document.getElementById('carerName').value.trim();
+      const medical   = document.getElementById('medicalInfo').value.trim();
+      const photoSrc  = document.getElementById('photoPreview').src;
+      const ref       = generateRef();
+
+      document.getElementById('lockedRef').textContent     = ref;
+      document.getElementById('lockedFirst').textContent   = firstName;
+      document.getElementById('lockedLast').textContent    = lastName  || '—';
+      document.getElementById('lockedCarer').textContent   = carerName || '—';
+      document.getElementById('lockedMedical').textContent = medical   || 'No information provided.';
+      document.getElementById('lockedCarerPhone').value    = carerPhone;
+
+      if (photoSrc) {
+        const img = document.getElementById('lockedPhotoImg');
+        img.src = photoSrc;
+        img.style.display = 'block';
+        document.getElementById('lockedPhotoEmpty').style.display = 'none';
+      }
+
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('lockedView').classList.add('show');
+      window.scrollTo(0, 0);
+
+      history.pushState(null, '', window.location.href);
+      window.addEventListener('popstate', function() {
+        history.pushState(null, '', window.location.href);
+      });
+    }
+
+    // ══════════════════════════════════════════════
+    // LOCATION BUTTON 1 — Navigate to Collection Point
+    // Opens the collection point pin in Apple Maps / Google Maps
+    // ══════════════════════════════════════════════
+    function goToCollectionPoint() {
+      const label = encodeURIComponent(COLLECTION_NAME);
+
+      // iOS → Apple Maps; Android/other → Google Maps
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+      let mapUrl;
+      if (isIOS) {
+        mapUrl = `maps://maps.apple.com/?ll=${COLLECTION_LAT},${COLLECTION_LNG}&q=${label}&z=17`;
+      } else {
+        mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${COLLECTION_LAT},${COLLECTION_LNG}&travelmode=walking`;
+      }
+
+      window.open(mapUrl, '_blank');
+    }
+
+    // ══════════════════════════════════════════════
+    // LOCATION BUTTON 2 — Share current location
+    // Gets the device's GPS, builds a Google Maps link, opens share sheet
+    // ══════════════════════════════════════════════
+    function shareMyLocation() {
+      const status = document.getElementById('locationStatus');
+      const statusIcon = document.getElementById('locationStatusIcon');
+      const statusText = document.getElementById('locationStatusText');
+
+      if (!navigator.geolocation) {
+        status.classList.add('show');
+        statusIcon.textContent = '⚠️';
+        statusText.textContent = 'Your device does not support location sharing.';
+        return;
+      }
+
+      status.classList.add('show');
+      statusIcon.textContent = '⏳';
+      statusText.innerHTML = 'Getting your location…';
+
+      navigator.geolocation.getCurrentPosition(
+        function(pos) {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const mapsLink = `https://www.google.com/maps?q=${lat},${lng}`;
+          const name = document.getElementById('lockedFirst').textContent || 'Person';
+
+          // Pull the carer phone number that was entered in the form
+          const carerPhone = document.getElementById('lockedCarerPhone').value.replace(/\s/g, '');
+          const carerPhoneClean = carerPhone.replace(/[^\d+]/g, '');
+
+          const shareText = `📍 I found ${name} at the Royal Easter Show. Their current location: ${mapsLink}`;
+
+          statusIcon.textContent = '✅';
+
+          // Build the SMS-to-carer link pre-filled with the location message
+          let smsHtml = '';
+          if (carerPhoneClean) {
+            const smsBody = encodeURIComponent(`Hi, I have found ${name} at the Royal Easter Show. Their current location is: ${mapsLink}`);
+            // iOS uses &, Android uses ?
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            const smsSep = isIOS ? '&' : '?';
+            const smsUrl = `sms:${carerPhoneClean}${smsSep}body=${smsBody}`;
+            smsHtml = ` · <a href="${smsUrl}">📱 SMS Carer (${carerPhone})</a>`;
+          }
+
+          statusText.innerHTML = `Location found! <a href="${mapsLink}" target="_blank">Open on map</a>${smsHtml}`;
+
+          // Use Web Share API if available (most modern mobiles)
+          if (navigator.share) {
+            navigator.share({
+              title: `${name} — Current Location`,
+              text: shareText,
+              url: mapsLink
+            }).catch(() => {
+              // User cancelled — that's fine
+            });
+          } else {
+            // Fallback: copy to clipboard
+            navigator.clipboard.writeText(shareText).then(() => {
+              statusText.innerHTML = `📋 Location link copied! Paste it into a message. <a href="${mapsLink}" target="_blank">Open on map</a>${smsHtml}`;
+            }).catch(() => {
+              statusText.innerHTML = `<a href="${mapsLink}" target="_blank">Tap here to open your location on the map</a>${smsHtml}`;
+            });
+          }
+        },
+        function(err) {
+          statusIcon.textContent = '⚠️';
+          if (err.code === 1) {
+            statusText.textContent = 'Location permission denied. Please allow location access in your browser settings.';
+          } else {
+            statusText.textContent = 'Could not get your location. Please try again.';
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+  </script>
+
+</body>
+</html>
